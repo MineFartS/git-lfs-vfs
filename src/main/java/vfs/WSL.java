@@ -1,5 +1,6 @@
 package vfs;
 
+import static org.apache.commons.text.StringEscapeUtils.escapeXSI;
 import org.apache.commons.text.StringEscapeUtils;
 
 import org.zeroturnaround.exec.ProcessExecutor;
@@ -11,6 +12,11 @@ import java.util.stream.Collectors;
 import java.util.Arrays;
 
 public final class WSL {
+
+    public static boolean hasPkg(String name) {
+        String cmd = "command -v " + escapeXSI(name) + " || true";
+        return !run(cmd).trim().isEmpty();
+    }
 
     public static String runScript(String... lines) throws RuntimeException {
         String script = String.join(" && ", lines);
