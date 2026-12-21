@@ -5,6 +5,7 @@ package vfs;
 
 import org.apache.commons.text.StringEscapeUtils;
 
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import java.util.Arrays;
 
@@ -26,20 +27,20 @@ public final class WSL {
         run("chmod", "+x", "~/.local/bin/", name);
     }
 
-    private static String[] parseCmd(String... command) {
-
-        String joined = Arrays.stream(command)
-            .map(StringEscapeUtils::escapeXSI)
+    private static String joinCmd(UnaryOperator<String> map, String... command) {
+        return Arrays.stream(command)
+            .map(map)
             .collect(Collectors.joining(" "));
+    }
 
+    private static String[] parseCmd(String... command) {
         return new String[] {
             "wsl.exe",
             "-d", "Ubuntu",
             "-u", "root",
             "-e", "bash",
-            "-lic", joined
+            "-lic", joinCmd(StringEscapeUtils::escapeXSI, command)
         };
-
     }
 
     public static String run(String... command) throws RuntimeException {
