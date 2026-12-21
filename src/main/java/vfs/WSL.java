@@ -13,6 +13,8 @@ import java.util.Arrays;
 
 public final class WSL {
 
+    private static final String usrbin = "/usr/local/bin/";
+
     public static boolean hasPkg(String name) {
         try {
             String r = runH("command", "-v", name);
@@ -28,9 +30,9 @@ public final class WSL {
     }
 
     public static void addPkg(String name, String url) {
-        run("mkdir", "-p", "~/.local/bin");
-        runL("curl", "-fL#", url, "|", "tar", "-xzv", "-C", "~/.local/bin", name);
-        run("chmod", "+x", "~/.local/bin/", name);
+        run("mkdir", "-p", usrbin);
+        runL("curl", "-fL#", url, "|", "tar", "-xzv", "-C", usrbin, name);
+        run("chmod", "+x", usrbin + name);
     }
 
     private static String joinCmd(UnaryOperator<String> map, String... command) {
