@@ -40,15 +40,19 @@ public object WSL {
         vararg cmd: String,
         hide: Boolean = false,
         shell: Boolean = false,
+        root: Boolean = true,
     ): String {
 
         val _cmd = if (shell) arrayOf("sh", "-c", WIN.joinCmd(*cmd))
                    else cmd;
+        
+        val _usr = if (root) arrayOf("-u", "root")
+                   else emptyArray();
 
         return WIN.run(
             "wsl.exe",
             "-d", "Ubuntu",
-            "-u", "root",
+            *_usr,
             "-e", "bash",
             "-lic", WIN.joinCmd(*_cmd, escape=true),
             hide = hide,
