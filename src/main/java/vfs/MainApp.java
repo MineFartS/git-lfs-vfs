@@ -9,7 +9,11 @@ import net.sourceforge.argparse4j.inf.Namespace;
 
 public class MainApp {
 
-    public static void main(String[] args) throws Exception {
+    static String repo;
+    static String mount;
+    static String branch;
+
+    private static void parseArgs(String[] args) {
 
         ArgumentParser parser = ArgumentParsers.newFor("App").build()
             .defaultHelp(true)
@@ -30,9 +34,15 @@ public class MainApp {
             .help("Branch name to checkout");
 
         Namespace ns = parser.parseArgsOrFail(args);
-        String repo   = ns.getString("repo");
-        String mount  = ns.getString("mount");
-        String branch = ns.getString("branch");
+        repo   = ns.getString("repo");
+        mount  = ns.getString("mount");
+        branch = ns.getString("branch");
+
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        parseArgs(args);
 
         if (!WSL.hasPkg("git-lfs-fuse")) WSL.addPkg(
             "git-lfs-fuse",
