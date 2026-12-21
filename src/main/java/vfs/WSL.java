@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT
 package vfs;
 
-import static org.apache.commons.text.StringEscapeUtils.escapeXSI;
 import org.apache.commons.text.StringEscapeUtils;
 
 import java.util.stream.Collectors;
@@ -12,30 +11,21 @@ import java.util.Arrays;
 public final class WSL {
 
     public static boolean hasPkg(String name) {
-        String cmd = "command -v " + escapeXSI(name) + " || true";
-        return !run(cmd).trim().isEmpty();
+        String r = run("command", "-v", name, "||", "true");
+        return !r.trim().isEmpty();
     }
 
     public static void addPkg(String name) {
-        runScript(
-            "apt-get update",
-            "DEBIAN_FRONTEND=noninteractive apt-get install -y " + escapeXSI(name)
-        );
+        run("apt-get", "update");
+        run("DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", name);
     }
 
     public static void addPkg(String name, String url) {
-        runScript(
-            "mkdir -p ~/.local/bin",
-            "curl -fL# " + escapeXSI(url) + " | tar -xzv -C ~/.local/bin " + escapeXSI(name),
-            "chmod +x ~/.local/bin/" + escapeXSI(name)
-        );
+        run("mkdir", "-p", "~/.local/bin");
+        run("curl", "-fL#", url, "|", "tar", "-xzv", "-C", "~/.local/bin", name);
+        run("chmod", "+x", "~/.local/bin/", name);
     }
 
-    public static String runScript(String... lines) throws RuntimeException {
-        String script = String.join(" && ", lines);
-        return run(script);
-    }
-        
     public static String run(String... command) throws RuntimeException {
 
         String joined = Arrays.stream(command)

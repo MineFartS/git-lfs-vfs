@@ -11,11 +11,6 @@ import java.io.IOException;
 
 public final class WIN {
 
-    public static String runScript(String... lines) throws RuntimeException {
-        String script = String.join(" && ", lines);
-        return run(script);
-    }
-
     public static String run(String... command) throws RuntimeException {
         try {
             return new ProcessExecutor()
