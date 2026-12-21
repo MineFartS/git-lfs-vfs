@@ -7,8 +7,6 @@ import org.zeroturnaround.exec.InvalidExitValueException;
 
 public object WSL {
 
-    private const val USR_BIN: String = "/usr/local/bin/";
-
     @JvmStatic
     fun hasPkg(name: String): Boolean =
         try {
@@ -28,9 +26,9 @@ public object WSL {
             run("apt-get", "update");
             run("env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", name);
         } else {
-            run("mkdir", "-p", USR_BIN);
-            run("curl", "-fL#", url, "|", "tar", "-xzv", "-C", USR_BIN, name, shell=true);
-            run("chmod", "+x", "$USR_BIN$name");
+            run("mkdir", "-p", Path.BIN);
+            run("curl", "-fL#", url, "|", "tar", "-xzv", "-C", Path.BIN, name, shell=true);
+            run("chmod", "+x", Path.BIN + name);
         }
     }
 

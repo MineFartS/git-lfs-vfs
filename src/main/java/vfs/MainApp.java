@@ -13,9 +13,6 @@ public class MainApp {
     static String mount;
     static String branch;
 
-    static final String wslMount = "/mnt/lfs-vfs";
-    static final String uncPath = "\\\\wsl.localhost\\Ubuntu\\mnt\\lfs-vfs";
-
     private static void parseArgs(String[] args) {
 
         ArgumentParser parser = ArgumentParsers.newFor("App").build()
@@ -46,7 +43,7 @@ public class MainApp {
     private static void shutdownHook() {
         try { 
             WIN.run("net", "use", mount, "/delete", "/y");
-            WSL.run("fusermount3", "-u", wslMount);
+            WSL.run("fusermount3", "-u", Path.MNT);
         } catch (RuntimeException ignored) {
             // NOP
         }
@@ -73,16 +70,16 @@ public class MainApp {
 
         shutdownHook();
 
-        WSL.run("mkdir", "-p", wslMount);
+        WSL.run("mkdir", "-p", Path.MNT);
 
         WSL.run(
             "git-lfs-fuse",
-            "mount", repo, wslMount,
+            "mount", repo, Path.MNT,
             "--branch", branch
         );
 
         // Expose the WSL mount on Windows
-        WIN.run("net", "use", mount, uncPath);
+        WIN.run("net", "use", mount, Path.UNC);
 
     }
 
