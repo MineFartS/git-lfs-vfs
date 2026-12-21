@@ -34,6 +34,11 @@ public class MainApp {
         String mount  = ns.getString("mount");
         String branch = ns.getString("branch");
 
+        if (!WSL.hasPkg("git-lfs-fuse")) WSL.addPkg(
+            "git-lfs-fuse",
+            "https://github.com/git-lfs-fuse/git-lfs-fuse/releases/download/v0.0.1-alpha.6/git-lfs-fuse_Linux_x86_64.tar.gz"
+        );
+
     }
 
 }
