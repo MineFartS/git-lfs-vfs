@@ -1,3 +1,6 @@
+// MineFartS/soundcard-vlan
+// Copyright (c) 2026 Phil Hunt <philiphuntiv@gmail.com>
+// SPDX-License-Identifier: MIT
 package vfs;
 
 import static org.apache.commons.text.StringEscapeUtils.escapeXSI;
