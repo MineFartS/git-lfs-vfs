@@ -23,7 +23,7 @@ public final class WSL {
 
     public static void addPkg(String name, String url) {
         run("mkdir", "-p", "~/.local/bin");
-        run("curl", "-fL#", url, "|", "tar", "-xzv", "-C", "~/.local/bin", name);
+        runL("curl", "-fL#", url, "|", "tar", "-xzv", "-C", "~/.local/bin", name);
         run("chmod", "+x", "~/.local/bin/", name);
     }
 
@@ -41,6 +41,14 @@ public final class WSL {
             "-e", "bash",
             "-lic", joinCmd(StringEscapeUtils::escapeXSI, command)
         };
+    }
+
+    public static String runL(String... command) {
+        return run("sh", "-c", joinCmd(s->s, command));
+    }
+
+    public static String runLH(String... command) {
+        return runH("sh", "-c", joinCmd(s->s, command));
     }
 
     public static String run(String... command) throws RuntimeException {
