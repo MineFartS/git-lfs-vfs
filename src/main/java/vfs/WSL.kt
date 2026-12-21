@@ -5,7 +5,20 @@ package vfs;
 
 import org.zeroturnaround.exec.InvalidExitValueException;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
 public object WSL {
+
+    @JvmStatic
+    fun writeFile(
+        path: String,
+        vararg lines: String,
+    ) {
+        val content = lines.joinToString("\n");
+        val b64 = Base64.getEncoder().encodeToString(content.toByteArray(StandardCharsets.UTF_8))
+        run("echo", b64, "|", "base64", "-d", ">", path, shell=true)
+    }
 
     @JvmStatic
     fun hasPkg(name: String): Boolean =
