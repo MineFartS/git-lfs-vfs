@@ -6,7 +6,6 @@ Push-Location $PSScriptRoot
 
 & "$PSScriptRoot\.jdk17\env.ps1"
 & "$PSScriptRoot\.maven\env.ps1"
-& "$PSScriptRoot\.winfsp\env.ps1"
 
 mvn.cmd compile `
     "dependency:build-classpath" `

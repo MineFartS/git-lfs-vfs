@@ -1,7 +1,6 @@
 {
     "files.exclude": {
         ".jdk17": true,
-        ".maven": true,
-        ".winfsp": true
+        ".maven": true
     }
 }
