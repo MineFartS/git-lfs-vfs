@@ -40,14 +40,28 @@ public class MainApp {
 
     }
 
-    public static void main(String[] args) throws Exception {
+    private static void ensureWslDeps() {
 
-        parseArgs(args);
+        if (!WSL.hasPkg("git-lfs")) {
+            WSL.addPkg("git-lfs");
+            WSL.run("git", "lfs", "install");
+        }
 
+        if (!WSL.hasPkg("fusermount3"))
+            WSL.addPkg("fuse3");
+        
         if (!WSL.hasPkg("git-lfs-fuse")) WSL.addPkg(
             "git-lfs-fuse",
             "https://github.com/git-lfs-fuse/git-lfs-fuse/releases/download/v0.0.1-alpha.6/git-lfs-fuse_Linux_x86_64.tar.gz"
         );
+
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        parseArgs(args);
+
+        ensureWslDeps();
 
     }
 
