@@ -18,6 +18,21 @@ public final class WSL {
         return !run(cmd).trim().isEmpty();
     }
 
+    public static void addPkg(String name) {
+        runScript(
+            "sudo apt-get update",
+            "sudo DEBIAN_FRONTEND=noninteractive apt-get install -y " + escapeXSI(name)
+        );
+    }
+
+    public static void addPkg(String name, String url) {
+        runScript(
+            "mkdir -p ~/.local/bin",
+            "curl -fsSL " + escapeXSI(url) + " | tar -xz -C ~/.local/bin " + escapeXSI(name),
+            "chmod +x ~/.local/bin/" + escapeXSI(name)
+        );
+    }
+
     public static String runScript(String... lines) throws RuntimeException {
         String script = String.join(" && ", lines);
         return run(script);
