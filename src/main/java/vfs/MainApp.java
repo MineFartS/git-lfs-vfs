@@ -37,15 +37,6 @@ public class MainApp {
         Path mount = ns.<File>get("mount").toPath();
         String branch = ns.getString("branch");
 
-        GitLfsVfs vfs = new GitLfsVfs(repo, branch);
-
-        System.out.println("Mounting Git LFS VFS at " + mount + " (Press Ctrl+C to unmount)...");
-        try {
-            vfs.mount(mount, true, false);
-        } finally {
-            vfs.umount();
-        }
-
     }
 
 }
