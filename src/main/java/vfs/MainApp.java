@@ -13,6 +13,9 @@ public class MainApp {
     static String mount;
     static String branch;
 
+    static final String wslMount = "/mnt/lfs-vfs";
+    static final String uncPath = "\\\\wsl.localhost\\Ubuntu\\mnt\\lfs-vfs";
+
     private static void parseArgs(String[] args) {
 
         ArgumentParser parser = ArgumentParsers.newFor("App").build()
@@ -40,6 +43,15 @@ public class MainApp {
 
     }
 
+    private static void shutdownHook() {
+        try { 
+            WIN.run("net", "use", mount, "/delete", "/y");
+            WSL.run("fusermount3", "-u", wslMount);
+        } catch (RuntimeException ignored) {
+            // NOP
+        }
+    }
+
     private static void ensureWslDeps() {
 
         if (!WSL.hasPkg("git-lfs")) {
@@ -57,11 +69,38 @@ public class MainApp {
 
     }
 
+    private static void mountFs() throws InterruptedException {
+
+        shutdownHook();
+
+        WSL.run("mkdir", "-p", wslMount);
+
+        WSL.run(
+            "git-lfs-fuse",
+            "mount", repo, wslMount,
+            "--branch", branch
+        );
+
+        // Expose the WSL mount on Windows
+        WIN.run("net", "use", mount, uncPath);
+
+    }
+
     public static void main(String[] args) throws Exception {
 
         parseArgs(args);
 
         ensureWslDeps();
+
+        // Register shutdown for Ctrl+C
+        Runtime.getRuntime().addShutdownHook(new Thread(MainApp::shutdownHook));
+        
+        mountFs();
+
+        System.out.println("Mounted " + repo + " (" + branch + ") at " + mount);
+        System.out.println("Press Ctrl+C to unmount and exit.");
+
+        Thread.currentThread().join();
 
     }
 
