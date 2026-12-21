@@ -19,6 +19,11 @@
             <artifactId>argparse4j</artifactId>
             <version>0.9.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.zeroturnaround</groupId>
+            <artifactId>zt-exec</artifactId>
+            <version>1.12</version>
+        </dependency>
     </dependencies>
 
     <build>
