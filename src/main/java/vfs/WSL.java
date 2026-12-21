@@ -6,11 +6,6 @@ package vfs;
 import static org.apache.commons.text.StringEscapeUtils.escapeXSI;
 import org.apache.commons.text.StringEscapeUtils;
 
-import org.zeroturnaround.exec.ProcessExecutor;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 import java.util.Arrays;
 
@@ -42,38 +37,20 @@ public final class WSL {
     }
         
     public static String run(String... command) throws RuntimeException {
+
         String joined = Arrays.stream(command)
             .map(StringEscapeUtils::escapeXSI)
             .collect(Collectors.joining(" "));
-        return run(joined);
-    }
-
-    public static String run(String command) throws RuntimeException {
 
         String[] cmd = {
             "wsl.exe",
             "-d", "Ubuntu",
             "-u", "root",
             "-e", "bash",
-            "-lic", command
+            "-lic", joined
         };
 
-        try {
-            return new ProcessExecutor()
-                .command(cmd)
-                .readOutput(true)
-                .redirectOutputAlsoTo(System.out)
-                .redirectErrorAlsoTo(System.err)
-                .exitValueNormal() // Throws InvalidExitValueException if exit code != 0
-                .execute()
-                .outputString(StandardCharsets.UTF_8.name());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException(command, e);
-        } catch (IOException | TimeoutException e) {
-            throw new RuntimeException(command, e);
-        }
-
+        return WIN.run(cmd);
     }
 
 }
