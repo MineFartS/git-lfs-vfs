@@ -12,6 +12,11 @@ import java.util.Arrays;
 
 public final class WSL {
 
+    public static String runScript(String... lines) throws RuntimeException {
+        String script = String.join(" && ", lines);
+        return run(script);
+    }
+        
     public static String run(String... command) throws RuntimeException {
         String joined = Arrays.stream(command)
             .map(StringEscapeUtils::escapeXSI)
