@@ -1,12 +1,23 @@
 package vfs;
 
+import org.apache.commons.text.StringEscapeUtils;
+
 import org.zeroturnaround.exec.ProcessExecutor;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeoutException;
+import java.util.stream.Collectors;
+import java.util.Arrays;
 
 public final class WSL {
+
+    public static String run(String... command) throws RuntimeException {
+        String joined = Arrays.stream(command)
+            .map(StringEscapeUtils::escapeXSI)
+            .collect(Collectors.joining(" "));
+        return run(joined);
+    }
 
     public static String run(String command) throws RuntimeException {
 
