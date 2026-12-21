@@ -2,12 +2,7 @@ package vfs;
 
 import net.sourceforge.argparse4j.ArgumentParsers;
 import net.sourceforge.argparse4j.inf.ArgumentParser;
-import net.sourceforge.argparse4j.inf.ArgumentParserException;
 import net.sourceforge.argparse4j.inf.Namespace;
-import net.sourceforge.argparse4j.impl.Arguments;
-
-import java.io.File;
-import java.nio.file.Path;
 
 public class MainApp {
 
@@ -18,12 +13,12 @@ public class MainApp {
             .description("Mount a repository branch.");
 
         parser.addArgument("-r", "--repo")
-            .type(Arguments.fileType())
+            .type(String.class)
             .required(true)
             .help("Path to the repository");
 
         parser.addArgument("-m", "--mount")
-            .type(Arguments.fileType())
+            .type(String.class)
             .required(true)
             .help("Target mount point");
 
@@ -32,9 +27,8 @@ public class MainApp {
             .help("Branch name to checkout");
 
         Namespace ns = parser.parseArgsOrFail(args);
-
-        Path repo = ns.<File>get("repo").toPath();
-        Path mount = ns.<File>get("mount").toPath();
+        String repo   = ns.getString("repo");
+        String mount  = ns.getString("mount");
         String branch = ns.getString("branch");
 
     }
