@@ -20,8 +20,8 @@ public final class WSL {
 
     public static void addPkg(String name) {
         runScript(
-            "sudo apt-get update",
-            "sudo DEBIAN_FRONTEND=noninteractive apt-get install -y " + escapeXSI(name)
+            "apt-get update",
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y " + escapeXSI(name)
         );
     }
 
@@ -50,6 +50,7 @@ public final class WSL {
         String[] cmd = {
             "wsl.exe",
             "-d", "Ubuntu",
+            "-u", "root",
             "-e", "bash",
             "-lic", command
         };
