@@ -31,7 +31,7 @@ public final class WSL {
     public static void addPkg(String name, String url) {
         runScript(
             "mkdir -p ~/.local/bin",
-            "curl -fsSL " + escapeXSI(url) + " | tar -xz -C ~/.local/bin " + escapeXSI(name),
+            "curl -fL# " + escapeXSI(url) + " | tar -xzv -C ~/.local/bin " + escapeXSI(name),
             "chmod +x ~/.local/bin/" + escapeXSI(name)
         );
     }
@@ -62,6 +62,8 @@ public final class WSL {
             return new ProcessExecutor()
                 .command(cmd)
                 .readOutput(true)
+                .redirectOutputAlsoTo(System.out)
+                .redirectErrorAlsoTo(System.err)
                 .exitValueNormal() // Throws InvalidExitValueException if exit code != 0
                 .execute()
                 .outputString(StandardCharsets.UTF_8.name());
