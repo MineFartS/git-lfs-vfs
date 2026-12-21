@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 package vfs;
 
+import org.zeroturnaround.exec.InvalidExitValueException;
+
 import org.apache.commons.text.StringEscapeUtils;
 
 import java.util.function.UnaryOperator;
@@ -12,8 +14,12 @@ import java.util.Arrays;
 public final class WSL {
 
     public static boolean hasPkg(String name) {
-        String r = run("command", "-v", name, "||", "true");
-        return !r.trim().isEmpty();
+        try {
+            String r = runH("command", "-v", name);
+            return !r.trim().isEmpty();
+        } catch (InvalidExitValueException e) {
+            return false;
+        }
     }
 
     public static void addPkg(String name) {
