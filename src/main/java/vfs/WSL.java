@@ -26,13 +26,13 @@ public final class WSL {
         run("chmod", "+x", "~/.local/bin/", name);
     }
 
-    public static String run(String... command) throws RuntimeException {
+    private static String[] parseCmd(String... command) {
 
         String joined = Arrays.stream(command)
             .map(StringEscapeUtils::escapeXSI)
             .collect(Collectors.joining(" "));
 
-        String[] cmd = {
+        return new String[] {
             "wsl.exe",
             "-d", "Ubuntu",
             "-u", "root",
@@ -40,7 +40,14 @@ public final class WSL {
             "-lic", joined
         };
 
-        return WIN.run(cmd);
+    }
+
+    public static String run(String... command) throws RuntimeException {
+        return WIN.run(parseCmd(command));
+    }
+
+    public static String runH(String... command) throws RuntimeException {
+        return WIN.runH(parseCmd(command));
     }
 
 }
